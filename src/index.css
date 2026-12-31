@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Caveat:wght@400;700&family=EB+Garamond:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================
+   إخفاء السكرول بار تماماً من كل المتصفحات
+   عشان الورد يلزق في الشاشة للآخر
+========================================= */
+/* للكروم وسفاري */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* للفايرفوكس وإيدج */
+html, body, .overflow-y-auto {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.letter-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(74, 54, 47, 0.55) transparent;
+}
+
+.letter-scroll-viewport {
+  contain: paint;
+  isolation: isolate;
+  clip-path: inset(0 round 2%);
+}
+
+.letter-scroll::-webkit-scrollbar {
+  display: block;
+  width: 5px;
+}
+
+.letter-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(74, 54, 47, 0.55);
+  border-radius: 999px;
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
